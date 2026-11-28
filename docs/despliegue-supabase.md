@@ -32,6 +32,8 @@ Cada migracion queda registrada con el nombre del archivo sin extension
 | 2026-11-25 | Fuera de migraciones (para la API): `grant kairo_app, kairo_worker to postgres` con set e inherit. Se revoca `kairo_app` al pasar a `kairo_api` (decision 007) |
 | 2026-11-27 | 015 y 016 aplicadas; huellas identicas (incluidos roles y membresias) y linter de seguridad sin hallazgos |
 | 2026-11-27 | 017 aplicada; huellas identicas (incluidas opciones de vistas) y linter de seguridad sin hallazgos |
+| 2026-11-28 | `supabase/001_extensiones.sql` aplicado; `pg_net` se reinstalo en el esquema `extensions` porque quedo en `public` (aviso 0014 del linter) |
+| 2026-11-28 | Secretos `kairo_api_url` y `kairo_interno_secret` creados en Vault a mano; `cron/001` aplicado (job `kairo-evaluar-metas`); linter de seguridad sin hallazgos |
 
 ## Trabajos de pg_cron
 
