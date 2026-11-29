@@ -2,7 +2,9 @@
 -- tiene estas extensiones. Idempotente.
 
 create extension if not exists pg_cron;
-create extension if not exists pg_net;
+-- En el esquema extensions, no en public (aviso 0014 del linter de Supabase). Sus funciones viven
+-- en el esquema net de todos modos.
+create extension if not exists pg_net with schema extensions;
 
 -- Los jobs ejecutan "set local role kairo_worker"; postgres necesita SET sobre ese rol.
 -- Postgres 16+ no se lo da al creador del rol.
